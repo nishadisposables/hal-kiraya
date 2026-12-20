@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../../shared/supabase';
+import { supabase, isSupabaseConfigured } from '../../shared/supabase';
 
 const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
 
@@ -9,8 +9,13 @@ export function TopBanner() {
 
   useEffect(() => {
     const fetchAds = async () => {
+      if (!isSupabaseConfigured) {
+        setAds([]);
+        setAdIndex(0);
+        return;
+      }
       const res = await supabase.from('ads').select('*');
-      const data = (await res.all()).map(row => ({
+      const rows = (res.data ?? []).map((row) => ({
         id: row.id,
         business_name: row.business_name,
         image_url: row.image_url,
@@ -23,8 +28,8 @@ export function TopBanner() {
         sort_order: row.sort_order,
         clicks: row.clicks,
       }));
-      if (data.length > 0) {
-        setAds(data);
+      if (rows.length > 0) {
+        setAds(rows);
         setAdIndex(0);
       }
     };
@@ -39,7 +44,9 @@ export function TopBanner() {
   }, []);
 
   const handleClick = (id: string) => {
-    supabase.rpc('increment_ad_clicks', { ad_id: id });
+    if (isSupabaseConfigured) {
+      supabase.rpc('increment_ad_clicks', { ad_id: id });
+    }
     window.open(`https://wa.me/${phoneForId(id)}?text=${encodeURIComponent(prefillWhatsAppMessage())}`, '_blank');
   };
 

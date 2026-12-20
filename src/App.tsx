@@ -21,7 +21,7 @@ export default function App() {
   const [activeIndex, setActiveIndex] = React.useState(0);
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#F8FAF8', color: '#1E293B' }}>
+    <div style={{ minHeight: '100dvh', backgroundColor: '#F8FAF8', color: '#1E293B', paddingBottom: '72px', boxSizing: 'border-box' }}>
       <TopBanner />
       <nav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, backgroundColor: '#fff', borderTop: '1px solid #E2E8F0', zIndex: 40 }}>
         <div style={{ display: 'flex', padding: '8px 4px' }}>

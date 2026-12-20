@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
 interface Listing {
@@ -24,13 +25,20 @@ const seed: Listing[] = [
 
 export function MapScreen() {
   const [activePin, setActivePin] = useState<any>(null);
+  const emojiIcon = (emoji: string) =>
+    L.divIcon({
+      className: 'halkiraya-pin',
+      html: `<div style="font-size:24px;line-height:1;">${emoji}</div>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 28],
+    });
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8FAF8' }}>
       <div style={{ height: '48vh' }}>
         <MapContainer center={[25.5941, 85.1376]} zoom={12} style={{ height: '100%' }}>
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='© OpenStreetMap' />
           {seed.map((p) => (
-            <Marker key={p.id} position={[p.lat, p.lng]}>
+            <Marker key={p.id} position={[p.lat, p.lng]} icon={emojiIcon('🚜')}>
               <Popup onClose={() => setActivePin(null)}>
                 <div style={{ minWidth: '200px' }}>{p.name}<br />{p.village}</div>
               </Popup>
