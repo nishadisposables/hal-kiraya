@@ -1,0 +1,53 @@
+# .clinerules — HalKiraya (हल किराया)
+
+## 1. Identity & Working Directory
+- Project Name: **HalKiraya** (`हल किराया`).
+- Root directory: `C:\Hal Kiraya\`. Place all project files, configs, `supabase/schema.sql`, and `.clinerules` directly here.
+- Target users: Farmers in Bihar on budget Android phones and patchy 3G/4G networks.
+
+## 2. Core Architecture & Performance
+- Stack: React + Vite + Tailwind CSS + `vite-plugin-pwa` + Leaflet (OpenStreetMap) + Dexie.js (IndexedDB) + Supabase (PostgreSQL + Storage).
+- NO heavy UI libraries (no MUI, AntD, Chakra, Framer Motion). Use Tailwind utility classes, inline SVGs, and emojis only.
+- Ultrafast load: Lazy-load images (`loading="lazy"`). Do NOT render photos inside map markers—load photos only inside the tapped bottom-sheet popup card.
+- Hosting target: Cloudflare Pages (static SPA/PWA build).
+
+## 3. Language, UX & Soothing Pastel Theme
+- Hindi-first everyday Bihar Hindi UI with small English subtitles where helpful (e.g., `मशीन किराया (Rent Tools)`).
+- Large outdoor-readable touch targets (`min-h-[48px]`).
+- Strictly use the soothing pastel palette defined in `tailwind.config.js` with dark high-contrast text (never harsh neon or unreadable light gray):
+  - App Canvas: `#F8FAF8` | Neutral Border: `#E2E8F0` | Primary Text: `#1E293B`
+  - Light Green (`#E8F5E9` / border `#66BB6A` / text `#1B5E20`): Available, Sales, Profit, WhatsApp buttons
+  - Light Blue (`#E3F2FD` / border `#42A5F5` / text `#0D47A1`): Map, GPS, Direct Call, Purchases
+  - Light Red (`#FFEBEE` / border `#EF5350` / text `#B71C1C`): Expenses, Busy, Delete, Errors/Reports
+  - Light Yellow (`#FFF8E1` / border `#FFCA28` / text `#7A4F01`): Notes, Warnings, Unverified badges
+  - Light Pink (`#FCE4EC` / border `#EC407A` / text `#880E4F`): Crop tags, Optional receipts, Quick Add
+  - Light Purple (`#F3E5F5` / border `#AB47BC` / text `#4A148C`): Inventory/Stock, Kattha stats, Produce listings
+
+## 4. Strict Feature Rules (Do Not Deviate)
+- **Zero registration / OTP** for browsing, uploading machines, posting individual produce, or starting Khet Khata.
+- **No manual WhatsApp `.json` backup/restore UI.** Khet Khata runs offline-first in IndexedDB (`Dexie.js`) and backs up silently to Supabase in the background using `phone + 4-digit PIN` (PIN hashed client-side).
+- **Client-side WebP photo compression BEFORE every upload** (via HTML5 Canvas):
+  - Machine rental & produce photos (**COMPULSORY**): `maxSize = 800px`, WebP, `quality = 0.7` (~60–100 KB). Disable Submit until photo is attached.
+  - Khet Khata receipt photos (**OPTIONAL**): `maxSize = 600px`, WebP, `quality = 0.6` (~35–60 KB).
+- **Individual-only produce listings** (`अपनी फसल बेचें`). NO mandi pricing page, NO bidding, NO payment gateway, NO in-app commissions.
+- **Direct contact only**: Call (`tel:`) and pre-filled WhatsApp (`https://wa.me/91...`) buttons.
+- **Every Khet Khata transaction** must store BOTH:
+  - `txn_date` (user-editable actual date & time)
+  - `entry_time` (immutable ISO UTC timestamp set at submission)
+- Self-hosted Top Banner Ads (`720x120 px`, rendered `h-[60px]`, WebP `< 40 KB`):
+  - NO Google AdSense. NO payment gateway. UPI-based manual ad activation via Supabase `ads` table.
+  - Round-robin rotation stored in `localStorage` (`ad_index`).
+  - Clicking any banner increments click count (non-blocking) and opens the seller's WhatsApp with a pre-filled Hindi message mentioning HalKiraya.
+  - Fixed height (`h-[60px]`) with a clean pastel house-ad fallback (*"अपनी दुकान का विज्ञापन यहाँ लगाएँ — WhatsApp करें"*) so layout never shifts on slow networks.
+
+## 5. Coding Discipline
+- Make minimal, surgical edits. Never rewrite unrelated files when amending one feature.
+- Keep code modular inside:
+  - `src/features/ads/`
+  - `src/features/rentals/`
+  - `src/features/produce/`
+  - `src/features/khata/`
+  - `src/shared/`
+  - `src/db/`
+- Always verify `npm run build` succeeds with zero errors before finishing.
+- Commit and push changes to GitHub only when build is clean and secrets (`.env`) are gitignored.
