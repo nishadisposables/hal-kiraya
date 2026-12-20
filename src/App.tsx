@@ -1,5 +1,8 @@
 import React from 'react';
 import { TopBanner } from './features/ads/TopBanner';
+import { MapScreen } from './features/rentals/mapScreen';
+import { UploadScreen } from './features/rentals/uploadScreen';
+import { KhataScreen } from './features/khata/khataScreen';
 
 const bottomTabStyles = {
   padding: '8px 0',
@@ -10,33 +13,30 @@ const bottomTabStyles = {
 
 export default function App() {
   const tabs = [
-    { label: '🗺️ खोजें', path: '/map' },
-    { label: '➕ जोड़ें', path: '/add' },
-    { label: '📒 खेत खाता', path: '/khata' },
+    { label: '🗺️ खोजें', component: <MapScreen /> },
+    { label: '➕ जोड़ें', component: <UploadScreen /> },
+    { label: '📒 खेत खाता', component: <KhataScreen /> },
   ];
 
   const [activeIndex, setActiveIndex] = React.useState(0);
 
   return (
-    <div style={{ minHeight: '100vh' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#F8FAF8', color: '#1E293B' }}>
       <TopBanner />
-      <nav style={{ display: 'flex', backgroundColor: '#F8FAF8', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
-        {tabs.map((tab, i) => (
-          <button
-            key={i}
-            style={{
-              ...bottomTabStyles,
-              flex: 1,
-              backgroundColor: activeIndex === i ? '#E3F2FD' : 'transparent',
-              color: activeIndex === i ? '#0D47A1' : '#1E293B',
-            }}
-            onClick={() => setActiveIndex(i)}
-          >
-            {tab.label}
-          </button>
-        ))}
+      <nav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, backgroundColor: '#fff', borderTop: '1px solid #E2E8F0', zIndex: 40 }}>
+        <div style={{ display: 'flex', padding: '8px 4px' }}>
+          {tabs.map((tab, i) => (
+            <button
+              key={i}
+              style={{ ...bottomTabStyles, flex: 1, backgroundColor: activeIndex === i ? '#E3F2FD' : 'transparent', color: activeIndex === i ? '#0D47A1' : '#1E293B', cursor: 'pointer' }}
+              onClick={() => setActiveIndex(i)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </nav>
-      {/* Content per tab would be rendered here */}
+      <div style={{ marginBottom: 72 }}>{tabs[activeIndex].component}</div>
     </div>
   );
 }
