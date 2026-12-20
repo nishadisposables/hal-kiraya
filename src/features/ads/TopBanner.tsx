@@ -66,7 +66,7 @@ export function TopBanner() {
       {ads.length === 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '60px', backgroundColor: '#FFEBEE', color: '#B71C1C', fontSize: '12px', borderRadius: '4px', margin: 'auto' }}>
           <span>अपनी दुकान का विज्ञापन यहाँ लगाएँ — WhatsApp करें</span>
-          <Link to="https://wa.me/91...?text=हल+किराया" />
+          <a href="https://wa.me/91?text=हल+किराया" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#B71C1C', marginTop: '4px' }}>वेब WhatsApp</a>
         </div>
       )}
     </div>

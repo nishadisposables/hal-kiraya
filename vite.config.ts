@@ -20,18 +20,7 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/hal-kiraya/',
-        icons: [
-          {
-            src: '/hal-kiraya/192x192.png',
-            sizes: '192x192',
-            type: 'image/png',
-          },
-          {
-            src: '/hal-kiraya/512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-          },
-        ],
+        icons: [],
       },
     }),
   ],
