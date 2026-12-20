@@ -19,15 +19,15 @@ export default defineConfig({
         background_color: '#F8FAF8',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '.',
+        start_url: '/hal-kiraya/',
         icons: [
           {
-            src: '/192x192.png',
+            src: '/hal-kiraya/192x192.png',
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: '/512x512.png',
+            src: '/hal-kiraya/512x512.png',
             sizes: '512x512',
             type: 'image/png',
           },
@@ -40,5 +40,5 @@ export default defineConfig({
       plugins: [tailwindcss(), autoprefixer()],
     },
   },
-  base: './',
+  base: '/hal-kiraya/',
 });
