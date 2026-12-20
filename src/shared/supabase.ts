@@ -1,18 +1,19 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-// Only set keys if env vars are present; otherwise create a client with empty
-// values so the app can run offline/mock without immediate config.
-const url = import.meta.env.VITE_SUPABASE_URL || '';
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY || 'public anon key';
+const rawUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+const rawKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
-export const isSupabaseConfigured = Boolean(url) && !url.includes('example.supabase.co');
+export const isSupabaseConfigured =
+  Boolean(rawUrl && rawKey) &&
+  !rawUrl.includes('example.supabase.co') &&
+  !rawUrl.includes('placeholder.supabase.co');
 
-export const supabase = createClient(url, key, {
-  auth: {
-    persistSession: false, // handled manually via IndexedDB/Dexie
-    autoRefreshToken: false,
-  },
-});
+const createSafeClient = (): SupabaseClient | null => {
+  if (!isSupabaseConfigured) return null;
+  return createClient(rawUrl, rawKey);
+};
+
+export const supabase = createSafeClient();
 
 export type SupabaseTables = {
   machines: { INSERT: any; SELECT: any; UPDATE: any };
