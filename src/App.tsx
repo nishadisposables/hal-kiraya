@@ -1,42 +1,37 @@
-import React from 'react';
+﻿import React from 'react';
 import { TopBanner } from './features/ads/TopBanner';
 import { MapScreen } from './features/rentals/mapScreen';
 import { UploadScreen } from './features/rentals/uploadScreen';
-import { KhataScreen } from './features/khata/khataScreen';
-
-const bottomTabStyles = {
-  padding: '8px 0',
-  textAlign: 'center',
-  borderTop: '2px solid #E2E8F0',
-  borderBottom: '2px solid #E2E8F0',
-};
+import KhataScreen from './features/khata/khataScreen';
 
 export default function App() {
   const tabs = [
-    { label: '🗺️ खोजें', component: <MapScreen /> },
-    { label: '➕ जोड़ें', component: <UploadScreen /> },
-    { label: '📒 खेत खाता', component: <KhataScreen /> },
+    { id: 'map', label: '🗺️ खोजें', component: <MapScreen /> },
+    { id: 'upload', label: '➕ जोड़ें', component: <UploadScreen /> },
+    { id: 'khata', label: '📒 खेत खाता', component: <KhataScreen /> },
   ];
 
   const [activeIndex, setActiveIndex] = React.useState(0);
 
   return (
-    <div style={{ minHeight: '100dvh', backgroundColor: '#F8FAF8', color: '#1E293B', paddingBottom: '72px', boxSizing: 'border-box' }}>
+    <div className="max-w-md mx-auto min-h-[100dvh] bg-[#F8FAF8] text-[#1E293B] shadow-xl relative">
       <TopBanner />
-      <nav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, backgroundColor: '#fff', borderTop: '1px solid #E2E8F0', zIndex: 40 }}>
-        <div style={{ display: 'flex', padding: '8px 4px' }}>
-          {tabs.map((tab, i) => (
-            <button
-              key={i}
-              style={{ ...bottomTabStyles, flex: 1, backgroundColor: activeIndex === i ? '#E3F2FD' : 'transparent', color: activeIndex === i ? '#0D47A1' : '#1E293B', cursor: 'pointer' }}
-              onClick={() => setActiveIndex(i)}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+      <div className="overflow-y-auto pb-24">
+        {tabs[activeIndex].component}
+      </div>
+      <nav className={`fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md flex justify-around items-center pt-1 pb-2`}>
+        {tabs.map((tab, i) => (
+          <button
+            key={i}
+            className={`flex flex-col items-center gap-1 px-2 min-h-[48px] transition ${i === activeIndex ? 'bg-[#E8F5E9] rounded-full text-[#1B5E20]' : 'text-[#64748B]'}`}
+            onClick={() => setActiveIndex(i)}
+            aria-pressed={i === activeIndex}
+          >
+            <span className="text-lg">{tab.label.split(' ')[0]}</span>
+            <span className="text-[10px] font-semibold leading-none">{tab.label.split(' ')[1]}</span>
+          </button>
+        ))}
       </nav>
-      <div style={{ marginBottom: 72 }}>{tabs[activeIndex].component}</div>
     </div>
   );
 }
