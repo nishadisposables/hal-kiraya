@@ -16,7 +16,7 @@ export default function KhataScreen() {
   const [amount, setAmount] = useState('');
   const [partyName, setPartyName] = useState('');
   const [notes, setNotes] = useState('');
-  const [txnDate, setTxnDate] = useState(() => new Date());
+  const [txnDate, setTxnDate] = useState(() => new Date().toISOString().slice(0, 16));
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
   const [error, setError] = useState('');
 
@@ -45,7 +45,7 @@ export default function KhataScreen() {
       <div className="flex flex-wrap items-center gap-2">
         <select value={activeFieldId} onChange={e=>setActiveFieldId(e.target.value==='all'?'all':e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#42A5F5]">
           <option value="all">सभी खेत</option>
-          {fields.map(f=>(<option key={f.id} value={f.id}>{f.name}</option>))}
+          {Array.isArray(fields) ? fields.map(f=>(<option key={f.id} value={f.id}>{f.name}</option>)) : []}
         </select>
         <button className="rounded-xl bg-purple-600 text-white px-3 py-2 text-sm font-medium shadow-sm hover:bg-purple-500 transition">+ नया खेत जोड़ें</button>
       </div>
@@ -86,7 +86,7 @@ export default function KhataScreen() {
               for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
               receiptBlob = btoa(bin);
             }
-            const tx = { field_id: txnFieldId, type: txnType, category: itemName, item_name: itemName, qty: txnType==='expense'?0:Number(qty), unit: txnType==='expense'?'':unit, amount:Number(amount), party_name:partyName, txn_date:txnDate, receipt_local_blob:receiptBlob, notes };
+            const tx = { field_id: txnFieldId, type: txnType, category: itemName, item_name: itemName, qty: txnType==='expense'?0:Number(qty), unit: txnType==='expense'?'':unit, amount:Number(amount), party_name:partyName, txn_date:txnDate, entry_time: new Date().toISOString(), receipt_local_blob:receiptBlob, notes };
             try { await addTransaction(tx); setError('✓ खाते में सेव हो गया'); setTimeout(()=>setError(''),2000); } catch { setError('❌ सेव failed'); }
           }}
           className="w-full min-h-[52px] rounded-2xl bg-[#E8F5E9] text-[#1B5E20] font-bold text-xs tracking-wide shadow-sm hover:bg-[#E3F2FD] transition active:scale-[0.98] disabled:opacity-50"

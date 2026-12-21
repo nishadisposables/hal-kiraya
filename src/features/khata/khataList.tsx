@@ -13,7 +13,8 @@ export default function KhataList({ fields, activeFieldId, onDelete }: Props) {
 
   useEffect(() => {
     const load = async () => {
-      const all = await database.transactions.toArray();
+      const allArr = await database.transactions.toArray();
+      const all = Array.isArray(allArr) ? allArr : [];
       const filtered = activeFieldId === 'all' ? all : all.filter(t => t.field_id === activeFieldId);
       setTxns(filtered.sort((a, b) => new Date(b.txn_date).getTime() - new Date(a.txn_date).getTime()));
       setInventory(await database.inventory.toArray());

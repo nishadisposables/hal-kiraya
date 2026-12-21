@@ -13,7 +13,8 @@ export default function KhataDashboard({ fieldId, totalKattha }: Props) {
 
   useEffect(() => {
     (async () => {
-      const all = await database.transactions.toArray();
+      const allArr = await database.transactions.toArray();
+      const all = Array.isArray(allArr) ? allArr : [];
       const txns = fieldId === 'all' ? all : all.filter(t => t.field_id === fieldId);
       setExpenses(txns.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0));
       setSales(txns.filter(t => t.type === 'sale').reduce((s, t) => s + t.amount, 0));
