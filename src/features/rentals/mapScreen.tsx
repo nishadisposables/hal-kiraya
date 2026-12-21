@@ -40,6 +40,7 @@ export function MapScreen() {
   const [userPos, setUserPos] = useState<{ lat: number; lng: number } | null>(null);
   const [isTracking, setIsTracking] = useState(false);
   const [accuracyMeters, setAccuracyMeters] = useState<number | null>(null);
+  const [activeCat, setActiveCat] = useState('सभी');
   const mapRef = useRef<L.Map | null>(null);
 
   const userPosIcon = L.divIcon({
@@ -52,9 +53,12 @@ export function MapScreen() {
   const listingsWithDist = userPos
     ? seed.map((p) => ({ ...p, dist: haversineKm(userPos.lat, userPos.lng, p.lat, p.lng) }))
     : seed.map((p) => ({ ...p, dist: null }));
+  const filtered = Array.isArray(listingsWithDist)
+    ? listingsWithDist.filter((p) => activeCat === 'सभी' || p.name.includes(activeCat))
+    : [];
   const sorted = userPos
-    ? [...listingsWithDist].sort((a, b) => (a.dist ?? Infinity) - (b.dist ?? Infinity))
-    : listingsWithDist;
+    ? [...filtered].sort((a, b) => (a.dist ?? Infinity) - (b.dist ?? Infinity))
+    : filtered;
 
   const handleLocate = () => {
     if (!navigator.geolocation) return;
@@ -95,9 +99,20 @@ export function MapScreen() {
       iconAnchor: [14, 28],
     });
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#F8FAF8', position: 'relative' }}>
-      <div className="flex-1 min-h-[58dvh] relative">
-        <MapContainer ref={mapRef} center={[25.5941, 85.1376]} zoom={12} style={{ height: '100%' }}>
+    <div className="min-h-[100vh] bg-[#F8FAF8] flex flex-col overflow-x-hidden">
+      <div className="relative flex-1 min-h-[62dvh] w-full">
+        <div className="absolute top-4 left-4 z-50 flex gap-2 overflow-x-auto px-2 py-1">
+          {['सभी', 'ट्रैक्टर', 'रोटावेटर', 'धान', 'गेहूँ'].map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCat(cat)}
+              className={`rounded-full px-3 py-1.5 text-xs font-medium border transition ${activeCat === cat ? 'bg-[#0D47A1] text-white border-[#0D47A1]' : 'bg-white text-[#1E293B] border-slate-200 shadow-sm'}`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <MapContainer ref={mapRef} center={[25.5941, 85.1376]} zoom={12} className="w-full h-full" style={{ height: '100%' }}>
           <TileLayer url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" attribution='&copy; OpenStreetMap &copy; CARTO' subdomains="abcd" maxZoom={19} />
           {sorted.map((p) => (
             <Marker key={p.id} position={[p.lat, p.lng]} icon={emojiIcon('🚜')}>
