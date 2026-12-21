@@ -15,7 +15,8 @@ export function TopBanner() {
         return;
       }
       const res = await supabase.from('ads').select('*');
-      const rows = (res.data ?? []).map((row) => ({
+      const rawData = res.data ?? [];
+      const rows = Array.isArray(rawData) ? rawData.map((row) => ({
         id: row.id,
         business_name: row.business_name,
         image_url: row.image_url,
@@ -27,7 +28,7 @@ export function TopBanner() {
         is_active: row.is_active,
         sort_order: row.sort_order,
         clicks: row.clicks,
-      }));
+      })) : [];
       if (rows.length > 0) {
         setAds(rows);
         setAdIndex(0);
@@ -55,7 +56,7 @@ export function TopBanner() {
     return '91' + Math.floor(Math.random() * 1000000).toString().slice(-6);
   };
 
-  const prefillWhatsAppMessage = () => `अपनी दुकान का विज्ञापन यहाँ लगाएँ — WhatsApp करें। ${VITE_ADMIN_WHATSAPP}`;
+  const prefillWhatsAppMessage = () => `अपनी दुकान का विज्ञापन यहाँ लगाएँ — WhatsApp करें। ${import.meta.env.VITE_ADMIN_WHATSAPP ?? ''}`;
 
   return (
     <div style={{ height: '60px', width: '100%', borderBottom: 'border color:#E2E8F0', padding: '0 0 4px 0' }}>

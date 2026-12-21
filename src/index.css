@@ -1,0 +1,35 @@
+﻿@import "tailwindcss";
+
+/* HalKiraya custom styles */
+html {
+  font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+body {
+  background-color: #F8FAF8;
+  color: #1E293B;
+  margin: 0;
+  padding: 0;
+}
+
+/* Leaflet map container */
+.leaflet-container {
+  font-family: inherit;
+}
+
+/* Custom pin styling */
+.halkiraya-pin {
+  background: transparent;
+  border: none;
+}
+
+/* Smooth scrolling */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent horizontal overflow on 360px screens */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
