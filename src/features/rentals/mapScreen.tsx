@@ -96,9 +96,9 @@ export function MapScreen() {
     });
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8FAF8', position: 'relative' }}>
-      <div style={{ height: '48vh' }}>
+      <div className="flex-1 min-h-[58dvh] relative">
         <MapContainer ref={mapRef} center={[25.5941, 85.1376]} zoom={12} style={{ height: '100%' }}>
-          <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='© OpenStreetMap' />
+          <TileLayer url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" attribution='&copy; OpenStreetMap &copy; CARTO' subdomains="abcd" maxZoom={19} />
           {sorted.map((p) => (
             <Marker key={p.id} position={[p.lat, p.lng]} icon={emojiIcon('🚜')}>
               <Popup onClose={() => setActivePin(null)}>
@@ -122,8 +122,8 @@ export function MapScreen() {
       <button
         style={{
           position: 'absolute',
-          right: '10px',
-          bottom: '24px',
+          right: '1rem',
+          bottom: '1rem',
           width: '48px',
           height: '48px',
           borderRadius: '50%',

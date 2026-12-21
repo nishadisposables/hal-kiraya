@@ -26,7 +26,7 @@ export default function KhataScreen() {
   async function handleDeleteField(id: string) { if (!confirm('लेनदेन डिलीट करना चाहते हैं?')) return; await deleteField(id); setActiveFieldId('all'); await loadFields(); }
 
   const totalKattha = activeFieldId === 'all'
-    ? fields.reduce((s, f) => s + f.area_kattha, 0)
+    ? Array.isArray(fields) ? fields.reduce((s, f) => s + f.area_kattha, 0) : 0
     : fields.find(f => f.id === activeFieldId)?.area_kattha ?? 0;
 
   const typeConfig = { expense: { icon: '💸', color: '#EF5350' }, purchase: { icon: '🛒', color: '#42A5F5' }, sale: { icon: '✅', color: '#66BB6A' } };

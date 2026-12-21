@@ -60,7 +60,7 @@ export function TopBanner() {
 
   return (
     <div style={{ height: '60px', width: '100%', borderBottom: 'border color:#E2E8F0', padding: '0 0 4px 0' }}>
-      {ads.map((ad, i) => (
+      {Array.isArray(ads) ? ads.map((ad, i) => (
         <button
           key={ad.id}
           className={`w-full h-4 text-center py-2 rounded-md transition-colors ${
@@ -70,7 +70,7 @@ export function TopBanner() {
         >
           {ad.business_name}
         </button>
-      ))}
+      )) : []}
       {ads.length === 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '60px', backgroundColor: '#FFEBEE', color: '#B71C1C', fontSize: '12px', borderRadius: '4px', margin: 'auto' }}>
           <span>अपनी दुकान का विज्ञापन यहाँ लगाएँ — WhatsApp करें</span>
