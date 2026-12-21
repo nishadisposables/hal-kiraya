@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet';
+import React, { useState, useEffect, useRef } from 'react';
+import { MapContainer, TileLayer, Marker, Popup, Circle } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -40,7 +40,7 @@ export function MapScreen() {
   const [userPos, setUserPos] = useState<{ lat: number; lng: number } | null>(null);
   const [isTracking, setIsTracking] = useState(false);
   const [accuracyMeters, setAccuracyMeters] = useState<number | null>(null);
-  const map = useMap();
+  const mapRef = useRef<L.Map | null>(null);
 
   const userPosIcon = L.divIcon({
     className: 'halkiraya-pin',
@@ -64,7 +64,7 @@ export function MapScreen() {
         const { latitude, longitude, accuracy } = pos.coords;
         setUserPos({ lat: latitude, lng: longitude });
         setAccuracyMeters(accuracy);
-        map.flyTo([latitude, longitude], 13, { animate: true, duration: 1.5 });
+        mapRef.current?.flyTo([latitude, longitude], 13, { animate: true, duration: 1.5 });
       },
       () => {
         setIsTracking(false);
@@ -80,12 +80,12 @@ export function MapScreen() {
         const { latitude, longitude, accuracy } = pos.coords;
         setUserPos({ lat: latitude, lng: longitude });
         setAccuracyMeters(accuracy);
-        map.flyTo([latitude, longitude], 13, { animate: true, duration: 1.5 });
+        mapRef.current?.flyTo([latitude, longitude], 13, { animate: true, duration: 1.5 });
       },
       () => {},
       { enableHighAccuracy: true, timeout: 8000, maximumAge: 5000 }
     );
-  }, [map]);
+  }, []);
 
   const emojiIcon = (emoji: string) =>
     L.divIcon({
@@ -97,7 +97,7 @@ export function MapScreen() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8FAF8', position: 'relative' }}>
       <div style={{ height: '48vh' }}>
-        <MapContainer center={[25.5941, 85.1376]} zoom={12} style={{ height: '100%' }}>
+        <MapContainer ref={mapRef} center={[25.5941, 85.1376]} zoom={12} style={{ height: '100%' }}>
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='© OpenStreetMap' />
           {sorted.map((p) => (
             <Marker key={p.id} position={[p.lat, p.lng]} icon={emojiIcon('🚜')}>
